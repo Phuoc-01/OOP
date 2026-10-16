@@ -1,0 +1,45 @@
+== Toan tu Friend ==
+- Ham friend khong phai la thanh vien lop
+- co quyen truy cap dac biet, la ham tu do truy cap vao tat ca (private, protected)
++ luu y:
+  * friend ostream& operator<<(ostream&, const Exam&);
+  --> cai nay dung vi no van truy cap, van ton tai du khong co tham so
+
+
+== Ham thanh vien ==
+- la cac ham duoc khai bao trong dinh nghia lop\
+
+== Member operator ==
+ex: Exam operator+(const Exam& other);
+- phan tu ben trai tro thanh this
+
+    Exam operator-(); cai nay la toan tu 1 ngoi --> van dung khi khai bao
+
+    ostream& operator<<(const Exam&); la truong hop dac biet, cach goi la obj << sth
+    de la cout << sth thi phai khai bao || friend ostream& operator<<(ostream&, const Exam&);
+
+- trong C++, cac ham thanh vien khong phai la static duoc luu tru rieng voi doi tuong
+
+- doi voi toan tu = 
+ex obj2 = obj1 + 2, khi khai bao khai bao o tren sao cho obj2 + 2 tra ve con tro, thi van compiler duoc, trinh bien dich tu sinh ra
+
+== Ham Dung (constructor) ==
+
+- Ham dung khong khoi tao static va bien static
+
+- x(x) chi duoc dung trong ham dung khong dung trong ham thanh vien
+
+- doi voi ham dung sao chep, phai khai bao voi tham so truyen gia tri
+ex: Base CP (const base& p);
+
+== Con Tro Doi Tuong ==
+- Thong thuong goi con tro NULL or =0 thi dan den runtime error neu tro den ham co de cap den doi tuong
+
+
+== Private ==
+- trong class, khi khoong khai bao thuoc tinh = private
+
+
+== namespace ==
+
+- uu tien bien cuc bo, neu co toan cuc + bien trong namespace dang duoc using ==> compiler
