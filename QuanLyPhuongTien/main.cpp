@@ -9,7 +9,7 @@ class PhuongTien{
         double giaBan;
     public:
         PhuongTien(): maPT(""), tenPT(""), giaBan(0){}
-        PhuongTien(string ma, string ten, double giaBan): maPT(ma), tenPT(ten), giaBan(gia){}
+        PhuongTien(string ma, string ten, double gia): maPT(ma), tenPT(ten), giaBan(gia){}
         virtual ~PhuongTien(){}
         virtual void nhap(){
             cout<<"Nhap thong tin ma, ten va gia ban"<<endl;
@@ -38,6 +38,7 @@ class XeOto : public PhuongTien {
         int soChoNgoi;
         string kieuDongCo;
     public:
+        XeOto(){}
         XeOto(string ma, string ten, double gia, int soCho, string kieu) : PhuongTien(ma,ten,gia), soChoNgoi(soCho), kieuDongCo(kieu){}
 
         void nhap() override {
@@ -62,6 +63,7 @@ class XeMay : public PhuongTien{
         double dungTich;
         string loaiXe;
     public:
+        XeMay(){}
         XeMay(string ma, string ten, double gia, double dt, string lx): PhuongTien(ma,ten,gia), dungTich(dt), loaiXe(lx) {}
         
         void xuat() override {
