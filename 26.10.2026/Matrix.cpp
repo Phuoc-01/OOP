@@ -9,10 +9,19 @@ class Matrix{
         T** a; // cap phat dong
 
         void tao(int size) {
+            if (size <= 0) 
+                throw invalid_argument("Cap ma tran phai lon hon 0");
+            
             n = size;
             a = new T*[n];
             for (int i = 0; i < n; i++)
-                a[i] = new T[n]();
+                try{
+                    a[i] = new T[n]();
+                }
+                catch (const bad_alloc& e) {
+                    huy();
+                    throw;
+                }
         }
 
         void huy() {
@@ -52,17 +61,23 @@ class Matrix{
         }
 
         T& operator()(int i, int j) {
-            if (i < 0 || i >= n || j < 0 || j >= n) return a[0][0];
+            if (i < 0 || i >= n || j < 0 || j >= n)
+                throw out_of_range("Chi so ngoai pham vi");
+
             return a[i][j];
         }
 
         const T& operator()(int i, int j) const {
-            if (i < 0 || i >= n || j < 0 || j >= n) return a[0][0];
+            if (i < 0 || i >= n || j < 0 || j >= n)
+                throw out_of_range("Chi so ngoai pham vi");
+
             return a[i][j];
         }
 
         Matrix<T> operator+(const Matrix<T>& p) const {
-            if (n != p.n) return Matrix<T>(1);
+            if (n != p.n)
+                throw invalid_argument("Khong the cong hai ma tran khac cap");
+
             Matrix<T> res(n);
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < n; j++)
@@ -71,7 +86,9 @@ class Matrix{
         }
 
         Matrix<T> operator-(const Matrix<T>& p) const {
-            if (n != p.n) return Matrix<T>(1);
+            if (n != p.n)
+                throw invalid_argument("Khong the tru hai ma tran khac cap");
+
             Matrix<T> res(n);
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < n; j++)
@@ -80,7 +97,9 @@ class Matrix{
         }
 
         Matrix<T> operator*(const Matrix<T>& p) const {
-            if (n != p.n) return Matrix<T>(1);
+            if (n != p.n)
+                throw invalid_argument("Khong the nhan hai ma tran khac cap");
+                
             Matrix<T> res(n);
             for (int i = 0; i < n; i++)
                 for (int j = 0; j < n; j++) {
@@ -96,7 +115,9 @@ class Matrix{
             for (int i = 0; i < m.n; i++)
                 for (int j = 0; j < m.n; j++) {
                     cout << "a[" << i << "][" << j << "] = ";
-                    is >> m.a[i][j];
+                    if(!(is >> m.a[i][j])) {
+                        throw invalid_argument("Du lieu nhap vao khong hop le");
+                    }
                 }
             return is;
         }
@@ -113,47 +134,63 @@ class Matrix{
 };
 
 int main() {
-    int n;
-    cout << "Nhap cap cua ma tran vuong: ";
-    cin >> n;
+    try {
+        int n;
+        cout << "Nhap cap cua ma tran vuong: ";
+        cin >> n;
 
-    Matrix<int> A(n), B(n);
-    cout << "Nhap ma tran A:\n";
-    cin >> A;
-    cout << "Nhap ma tran B:\n";
-    cin >> B;
+        Matrix<int> A(n), B(n);
+        cout << "Nhap ma tran A:\n";  cin >> A;
+        cout << "Nhap ma tran B:\n";  cin >> B;
 
-    cout << "Ma tran A:\n" << A;
-    cout << "Ma tran B:\n" << B;
+        cout << "Ma tran A:\n" << A;
+        cout << "Ma tran B:\n" << B;
 
-    Matrix<int> C = A + B;
-    cout << "A + B =\n" << C;
+        cout << "A + B =\n" << (A + B);
+        cout << "A - B =\n" << (A - B);
+        cout << "A * B =\n" << (A * B);
 
-    Matrix<int> D = A - B;
-    cout << "A - B =\n" << D;
+        Matrix<int> F;  F = A * B;
+        cout << "F = A*B:\n" << F;
 
-    Matrix<int> E = A * B;
-    cout << "A * B =\n" << E;
+        Matrix<int> G(F);
+        cout << "Phan tu G(0,0) = " << G(0, 0) << endl;
+        G(0, 0) = 999;
+        cout << "G sau khi sua:\n" << G;
 
-    Matrix<int> F;
-    F = E;
-    cout << "F = E (toan tu gan):\n" << F;
+        cout << "\n--- Kiem tra ngoai le ---\n";
 
-    Matrix<int> G(E);
-    cout << "G(E) (ham dung sao chep):\n" << G;
+        try {
+            cout << G(5, 5) << endl;
+        } catch (const out_of_range& e) {
+            cout << "Bat out_of_range: " << e.what() << endl;
+        }
 
-    cout << "Phan tu G(0,0) = " << G(0, 0) << endl;
-    G(0, 0) = 999;
-    cout << "Sau khi gan G(0,0)=999, ma tran G:\n" << G;
+        try {
+            Matrix<int> H(2);
+            cout << (G + H) << endl;
+        } catch (const length_error& e) {
+            cout << "Bat length_error: " << e.what() << endl;
+        }
 
-    cout << "--- Minh hoa voi kieu double ---\n";
-    Matrix<double> X(2), Y(2);
-    X(0,0) = 1.5; X(0,1) = 2.5;
-    X(1,0) = 3.5; X(1,1) = 4.5;
-    Y(0,0) = 0.5; Y(0,1) = 1.0;
-    Y(1,0) = 1.5; Y(1,1) = 2.0;
-    cout << "Ma tran X (double):\n" << X;
-    cout << "Ma tran Y (double):\n" << Y;
-    cout << "X * Y =\n" << (X * Y);
+        try {
+            Matrix<int> Bad(-3);
+        } catch (const invalid_argument& e) {
+            cout << "Bat invalid_argument: " << e.what() << endl;
+        }
+
+        cout << "\n--- double ---\n";
+        Matrix<double> X(2), Y(2);
+        X(0,0)=1.5; X(0,1)=2.5; X(1,0)=3.5; X(1,1)=4.5;
+        Y(0,0)=0.5; Y(0,1)=1.0; Y(1,0)=1.5; Y(1,1)=2.0;
+        cout << "X*Y =\n" << (X * Y);
+
+    } catch (const bad_alloc&) {
+        cerr << "Het bo nho!\n";
+        return 1;
+    } catch (const exception& e) {
+        cerr << "Loi: " << e.what() << "\n";
+        return 2;
+    }
     return 0;
 }
