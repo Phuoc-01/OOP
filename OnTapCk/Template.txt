@@ -1,0 +1,20 @@
+I. Lap trinh tong quat
+- La phuong phap lap trinh doc lap voi chi tiet bieu dien du lieu
+- Dinh nghia tong quat ma khong phu thuoc vao 1 kieu du lieu cu the nao
+- Khac voi da hinh la co the trung lap ma khong can phai khac nhau (mo rong truu tuong)
+- Cac hinh thuc the hien: template func, template class, template cua template khac
+
+II. Noi dung
+- Khuon mau ham:
+  + cho phep cac ham dung kieu data tuy y
+  + co che hoat dong: thuc ra la dinh nghia mot tap vo han cac ham nap chong
+
+- Khuon mau lop:
+  + Cho phep dinh nghia cac lop hoac cau truc du lieu tong quat thao tac tren nhieu kieu du lieu
+  + phải có lệnh template <typename T> đặt trước và tên lớp đi kèm toán tử phạm vi phải ghi rõ ngoặc <T>
+  + Ngoài tham số kiểu typename T, lệnh template cho phép nhận thêm tham số là các kiểu dữ liệu cụ thể (như int I)
+    vi du: template <typename T, int I> class Stack
+  + Co the nhan tham so la 1 template khac
+
+
+  

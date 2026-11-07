@@ -1,0 +1,11 @@
+- Ngoai le trong C++ la mot doi tuong chua thong tin loi, truyen thong tin do tu throw point len cac cap thuc thi cao hon de tiep nhan va xu ly
+- Khoi try: ma thuat toan chinh
+- Khoi catch: ma xu ly loi
+- Khong nhat thiet phai dung o moi ham ma co the day nguoc len cap cao hon va goi ham terminal() de kill chuong trinh
+- throw (Ném ngoại lệ): Khi phát hiện lỗi, câu lệnh throw <object> được thực thi tại điểm ném
+  Hàm chứa lệnh throw sẽ lập tức kết thúc và chuyển đối tượng ngoại lệ cho nơi gọi
+- try (Khối thử nghiệm): Bao bọc các đoạn mã liên quan đến thuật toán có nguy cơ phát sinh ngoại lệ
+- catch (Bắt và xử lý ngoại lệ): Đặt ngay sau khối try để tiếp nhận và giải quyết ngoại lệ
+  + Ưu tiên dùng Tham chiếu: Trong khai báo của catch, nên ưu tiên bắt bằng tham chiếu (ví dụ catch (invalid_argument& e))
+  + Bắt mọi ngoại lệ (catch (...)): Khối catch sử dụng dấu ba chấm (...) có khả năng bắt bất kỳ loại ngoại lệ nào (cuoi cung)
+  + Chuyển tiếp ngoại lệ (Re-throwing): Sử dụng từ khóa throw; (không kèm tham số) bên trong khối catch để tiếp tục ném ngoại lệ vừa bắt lên cấp thực thi cao hơn

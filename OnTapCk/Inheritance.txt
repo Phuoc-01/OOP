@@ -1,0 +1,24 @@
+I. Khai Niem
+
+1. Lop con co moi thuoc tinh va hanh vi cua lop cha
+- Lop cha > lop con (lop tong quat > lop cu the)
+- Thua ke nhieu tang: lop con se thua ke toan bo thuoc tinh va hanh vi cua cac lop cha tren no
+vi du: A --> B, B-->C, C --> D thi D se thua ke toan bo thuoc tinh va hanh vi cua lop A,B,cac
+- Nguyen tac khoi tao: lop cha moi den lop con --> co che khoi tao o lop con se goi constructor cua lop cha truoc
+- Nguyen tac huy: lop con truoc roi moi den lop cha
+- Quyen truy cap private: lop con thua huong thanh vien private cua lop cha nhung khong truy cap truc tiep duoc (phai thong qua get() hoac set())
+- Override: co the dinh nghia lai ham cua lop cha, compiler se uu tien phien ban duoc ghi de hon cua lop con
+- thua ke chi di tu cha --> con, cha khong the truy cap den con
+vi du:
+    Animal animal;
+    Dog* dogPtr = dynamic_cast<Dog*>(&animal);
+
+Obj la Animal, khong phai la dog 
+
+II. Tinh doc lap:
+- Thong qua dong goi: Che giau cau truc noi bo, thuong tuong tac qua public interface
+- Giua lop cha va lop con: Lop cha khong anh huong boi lop con ghi de, private cua cha khong the truy cap tu lop con, protected cho phep lop con truy cap cac thanh vien duoc chi dinh
+- Doc lap giua cac lop anh em, KHONG tuong tac qua lai
+
+III. Upcast: Chuyen doi mot con tro hoac tham chieu den lop dan xuat thanh con tro hoac tham chieu den lop co so (auto trong chuong trinh)
+

@@ -1,0 +1,25 @@
+I. Khai niem
+- Cac doi tuong thuoc cac lop khac nhau trong cay thua ke co the hieu va phan ung voi loi goi ham
+- 2 cap do da hinh
+  + Da hinh ham (Func overloading): La mot kieu cua overloading cho phep mot ten ham cho the co nhieu nghia ham (khac tham so)
+  + Da hinh doi tuong: Cho phep cac doi tuong thuoc cac lop dan xuat khac nhau, thuc thi lenh khac nhau nhan cung 1 thong diep phuong thuc
+
+- Co che lien ket:
+  + Lien ket tinh & Da hinh tinh: Dua tren kieu khai bao doi tuong hoac con tro, phu hop nap chong ham, nap chong toan tu, va cac ham khong bi override o lop con
+  + Lien ket tre & da hinh dong: Kiem tra tro dung toi doi tuong cua lop nao --> duoc kich hoat bang virtual o lop co so
+
+II. Dac diem ghi de phuong thuc
+- Quy tac ghi de method
+  + Dong nhat ve chu ky (signature): method o lop con phai cung ten va cung tham so voi method o lop cha, cung kieu tra ve (co const va khong co const)
+  + Neu lop co so co nhieu phien ban nap chong overload cho cung 1 method, lop con override 1 cai thi nhung cai con lai se bi hiding, neu goi cai bi hiding thi se bi loi
+- Tinh lan truyen cua Virtual:
+  + Khai bao virtual tai lop co so
+  + Tu dong la ham ao o moi lop dan xuat
+  + O lop con thi khong bat buot phai khai bao nhung nen giu tu khoa virtual trong khai bao header, giup nguoi khac nhan biet
+- Constructor khong the la ham ao, tuy nhien Destructor nen la ham ao
+
+III. Da hinh ham
+- con duoc goi la ham chong (Function overloading) hay la DA NANG HOA HAM
+- Co che hoat dong:
+  + Goi ham co tham so khop, neu co 2 ham trung tham so thi se bi loi
+- Da hinh ham khong phai la da hinh huong doi tuong that su
